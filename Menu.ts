@@ -1,10 +1,14 @@
 import readlinesync = require("readline-sync");
 import { colors } from "./src/util/Colors";
 import { Livro } from "./src/model/Livro";
+import { ProdutoController } from "./src/controller/ProdutoController";
 
 export function main() {
 
-    let opcao: number;
+    let produtos: ProdutoController = new ProdutoController();
+
+    let opcao, codigo, preco, quantidade, ano: number;
+    let nome, editora, autor: string;
 
     let livro: Livro = new Livro(1, 25, "Guerra dos mundos", 5, 1980, "Abril", "Wesley");;
 
@@ -44,13 +48,34 @@ export function main() {
             case 1:
                 console.log(colors.fg.whitestrong,"\n\nCadastrar Livro\n\n", colors.reset);
 
+                console.log("Digite o nome do livro: ");
+                nome = readlinesync.question("");
+
+                console.log("Digite a quantidade: ");
+                quantidade = readlinesync.questionInt("");
+
+                console.log("Digite o ano: ");
+                ano = readlinesync.questionInt("");
+
+                console.log("Digite o preco (R$): ");
+                preco = readlinesync.questionFloat("");
+
+                console.log("Digite o nome da editora: ");
+                editora = readlinesync.question("");
+
+                console.log("Digite o nome do autor(a): ");
+                autor = readlinesync.question("");
+
+                produtos.cadastrar(
+                    new Livro(produtos.gerarCodigo(),preco,nome,quantidade,ano,editora,autor));
+
                 keyPress();
                 break;
             
             case 2:
                 console.log(colors.fg.whitestrong,"\n\nListar todos os Livros\n\n", colors.reset);
 
-                livro.visualizar();
+                produtos.listarTodos();
 
                 keyPress();
                 break;
@@ -58,17 +83,59 @@ export function main() {
             case 3:
                 console.log(colors.fg.whitestrong,"\n\nBuscar Livro por nome\n\n", colors.reset);
 
+                console.log("Digite o nome do livro");
+                nome = readlinesync.question("");
+
+                produtos.buscarPorNome(nome);
+
                 keyPress();
                 break;
             
             case 4:
                 console.log(colors.fg.whitestrong,"\n\nAtualizar Dados do Livro\n\n", colors.reset);
 
+                console.log("Digite o codigo do livro: ");
+                codigo = readlinesync.questionInt("");
+
+                let produto = produtos.buscarNoArray(codigo);
+
+                if (produto != null){
+
+                    console.log("Digite o nome do livro: ");
+                    nome = readlinesync.question("");
+
+                    console.log("Digite a quantidade: ");
+                    quantidade = readlinesync.questionInt("");
+
+                    console.log("Digite o ano: ");
+                    ano = readlinesync.questionInt("");
+
+                    console.log("Digite o preco (R$): ");
+                    preco = readlinesync.questionFloat("");
+
+                    console.log("Digite o nome da editora: ");
+                    editora = readlinesync.question("");
+
+                    console.log("Digite o nome do autor(a): ");
+                    autor = readlinesync.question("");
+
+                    produtos.atualizar(
+                    new Livro(codigo,preco,nome,quantidade,ano,editora,autor));
+
+                }else {
+                    console.log(colors.fg.crimson,"\nO livro codigo: "+ codigo+
+                        " nao foi encontrado");
+                }
+
                 keyPress();
                 break;
 
             case 5:
                 console.log(colors.fg.whitestrong,"\n\nApagar Livro\n\n", colors.reset);
+
+                console.log("Digite o codigo do livro: ")
+                codigo = readlinesync.questionInt("");
+                produtos.deletar(codigo);
 
                 keyPress();
                 break;

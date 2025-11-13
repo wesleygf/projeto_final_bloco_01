@@ -10,7 +10,7 @@ export const colors = {
         cyan: "\x1b[36m",
         white: "\x1b[37m",
         gray: "\x1b[90m",
-        crimson: "\x1b[38m",
+        crimson: "\x1b[31m",
         blackstrong : "\x1b[1;30m",
         redstrong : "\x1b[1;31m",
 	    greenstrong : "\x1b[1;32m",

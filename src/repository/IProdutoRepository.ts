@@ -6,7 +6,7 @@ export interface IProdutoRepository{
     listarTodos(): void;
     buscarPorNome(nome: string): void;
     atualizar(produto: Produto): void;
-    deletar(produto: Produto): void;
+    deletar(codigo: number): void;
 
     /*
     recomendar(preco: number): void;
