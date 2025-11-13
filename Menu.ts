@@ -1,9 +1,12 @@
 import readlinesync = require("readline-sync");
 import { colors } from "./src/util/Colors";
+import { Livro } from "./src/model/Livro";
 
 export function main() {
 
     let opcao: number;
+
+    let livro: Livro = new Livro(1, 25, "Guerra dos mundos", 5, 1980, "Abril", "Wesley");;
 
     while (true) {
 
@@ -19,9 +22,9 @@ export function main() {
         console.log("            3 - Buscar Livro por nome                ");
         console.log("            4 - Atualizar Dados do Livro             ");
         console.log("            5 - Apagar Livro                         ");
-        // TODO: console.log("            6 -  Recomendar Livro por tipo            ");
-        // TODO: console.log("            7 - Buscar Livro por autor                            ");
-        // TODO: console.log("            8 -       ");
+        // TODO: console.log("            6 - Recomendar Livro por preco            ");
+        // TODO: console.log("            7 - Buscar Livro por codigo                            ");
+        // TODO: console.log("            8 - Vender Livro      ");
         console.log("            9 - Sair                                 ");
         console.log("                                                     ");
         console.log("*****************************************************");
@@ -47,6 +50,8 @@ export function main() {
             case 2:
                 console.log(colors.fg.whitestrong,"\n\nListar todos os Livros\n\n", colors.reset);
 
+                livro.visualizar();
+
                 keyPress();
                 break;
 
@@ -69,19 +74,19 @@ export function main() {
                 break;
 
             /*case 6:
-                console.log(colors.fg.whitestrong,"\n\nRecomendar Livro por tipo\n\n", colors.reset);
+                console.log(colors.fg.whitestrong,"\n\nRecomendar Livro por preco\n\n", colors.reset);
 
                 keyPress();
                 break;
 
             case 7:
-                console.log(colors.fg.whitestrong,"\n\nBuscar Livro por autor\n\n", colors.reset);
+                console.log(colors.fg.whitestrong,"\n\nBuscar Livro por codigo\n\n", colors.reset);
 
                 keyPress();
                 break;
 
             case 8:
-                console.log(colors.fg.whitestrong,"\n\n\n\n", colors.reset);
+                console.log(colors.fg.whitestrong,"\n\nVender Livro\n\n", colors.reset);
 
                 keyPress();
                 break;
