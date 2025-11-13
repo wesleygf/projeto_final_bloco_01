@@ -8,10 +8,10 @@ export interface IProdutoRepository{
     atualizar(produto: Produto): void;
     deletar(codigo: number): void;
 
-    /*
+    
     recomendar(preco: number): void;
     buscarPorCodigo(codigo: number): void;
-    vender(produto: Produto, quantidade: number): void;
-    */
+    vender(codigo: number, quantidade: number): void;
+    
 
 }

@@ -71,6 +71,51 @@ export class ProdutoController implements IProdutoRepository {
         }
     }
 
+    recomendar(preco: number): void {
+        
+        let encontrado = false;
+
+        for (let produto of this._listaProdutos){
+            if(produto.preco <= preco){
+                produto.visualizar();
+                encontrado = true;
+            }
+
+        }
+        if(!encontrado){
+            console.log(colors.fg.crimson, "\nNenhum Livro foi encontrado nessa faixa de preco!", colors.reset);
+        }
+
+    }
+    buscarPorCodigo(codigo: number): void {
+        let produto = this.buscarNoArray(codigo);
+        if(produto != null){
+            produto.visualizar();
+        }else {
+            console.log(colors.fg.crimson,"\nO produto codigo: "+codigo+
+                " nao foi encontrado!", colors.reset);
+        }
+    }
+    vender(codigo: number, quantidade: number): void {
+        
+        let buscaProduto = this.buscarNoArray(codigo);
+        
+        if (buscaProduto != null){
+            if(buscaProduto.quantidade < quantidade){
+                console.log(colors.fg.red,"Quantidade a ser vendida superior ao estoque!", colors.reset);
+            }else {
+                buscaProduto.quantidade -= quantidade;
+                this.atualizar(buscaProduto);
+                console.log("Livros restantes no estoque: "+ buscaProduto.quantidade);
+            }
+            
+        }else {
+            console.log(colors.fg.red, "O Produto nao foi encontrado!", colors.reset);
+        }
+        
+        
+    }
+
     public gerarCodigo(): number{
         return ++this.codigo;
     }

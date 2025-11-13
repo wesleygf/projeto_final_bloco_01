@@ -7,7 +7,7 @@ export function main() {
 
     let produtos: ProdutoController = new ProdutoController();
 
-    let opcao, codigo, preco, quantidade, ano: number;
+    let opcao, codigo, preco, quantidade, quantidadeVenda, ano: number;
     let nome, editora, autor: string;
 
     let livro: Livro = new Livro(1, 25, "Guerra dos mundos", 5, 1980, "Abril", "Wesley");;
@@ -26,9 +26,9 @@ export function main() {
         console.log("            3 - Buscar Livro por nome                ");
         console.log("            4 - Atualizar Dados do Livro             ");
         console.log("            5 - Apagar Livro                         ");
-        // TODO: console.log("            6 - Recomendar Livro por preco            ");
-        // TODO: console.log("            7 - Buscar Livro por codigo                            ");
-        // TODO: console.log("            8 - Vender Livro      ");
+        console.log("            6 - Recomendar Livro por preco           ");
+        console.log("            7 - Buscar Livro por codigo              ");
+        console.log("            8 - Vender Livro                         ");
         console.log("            9 - Sair                                 ");
         console.log("                                                     ");
         console.log("*****************************************************");
@@ -140,8 +140,13 @@ export function main() {
                 keyPress();
                 break;
 
-            /*case 6:
+            case 6:
                 console.log(colors.fg.whitestrong,"\n\nRecomendar Livro por preco\n\n", colors.reset);
+
+                console.log("Digite o maximo que deseja gastar (R$): ");
+                preco = readlinesync.questionFloat("");
+
+                produtos.recomendar(preco);
 
                 keyPress();
                 break;
@@ -149,15 +154,28 @@ export function main() {
             case 7:
                 console.log(colors.fg.whitestrong,"\n\nBuscar Livro por codigo\n\n", colors.reset);
 
+                console.log("Digite o codigo do livro: ");
+                codigo = readlinesync.questionInt("");
+
+                produtos.buscarPorCodigo(codigo);
+
                 keyPress();
                 break;
 
             case 8:
                 console.log(colors.fg.whitestrong,"\n\nVender Livro\n\n", colors.reset);
 
+                console.log("Digite o codigo do produto a vender: ");
+                codigo = readlinesync.questionInt("");
+
+                console.log("Digite a quantidade a ser vendida: ");
+                quantidadeVenda = readlinesync.questionInt("");
+
+                produtos.vender(codigo, quantidadeVenda);
+
                 keyPress();
                 break;
-            */
+            
 
             default:
                 console.log(colors.fg.whitestrong, "\nOpção Inválida!\n", colors.reset);
