@@ -3,6 +3,8 @@ import { colors } from "./src/util/Colors";
 
 export function main() {
 
+    let opcao: number;
+
     while (true) {
 
         console.log(colors.bg.green, colors.fg.bluestrong,
@@ -25,8 +27,81 @@ export function main() {
         console.log("*****************************************************");
         console.log("                                                     ", colors.reset);
 
+        console.log("Entre com a opção desejada: ");
+        opcao = readlinesync.questionInt("");
 
+        if (opcao == 9) {
+            console.log(colors.fg.magenta, "\nLivraria Lunar - Livros que te vao te levar longe!");
+
+            console.log(colors.reset, "");
+            process.exit(0);
+        }
+        
+        switch (opcao) {
+            case 1:
+                console.log(colors.fg.whitestrong,"\n\nCadastrar Livro\n\n", colors.reset);
+
+                keyPress();
+                break;
             
+            case 2:
+                console.log(colors.fg.whitestrong,"\n\nListar todos os Livros\n\n", colors.reset);
+
+                keyPress();
+                break;
+
+            case 3:
+                console.log(colors.fg.whitestrong,"\n\nBuscar Livro por nome\n\n", colors.reset);
+
+                keyPress();
+                break;
+            
+            case 4:
+                console.log(colors.fg.whitestrong,"\n\nAtualizar Dados do Livro\n\n", colors.reset);
+
+                keyPress();
+                break;
+
+            case 5:
+                console.log(colors.fg.whitestrong,"\n\nApagar Livro\n\n", colors.reset);
+
+                keyPress();
+                break;
+
+            /*case 6:
+                console.log(colors.fg.whitestrong,"\n\nRecomendar Livro por tipo\n\n", colors.reset);
+
+                keyPress();
+                break;
+
+            case 7:
+                console.log(colors.fg.whitestrong,"\n\nBuscar Livro por autor\n\n", colors.reset);
+
+                keyPress();
+                break;
+
+            case 8:
+                console.log(colors.fg.whitestrong,"\n\n\n\n", colors.reset);
+
+                keyPress();
+                break;
+            */
+
+            default:
+                console.log(colors.fg.whitestrong, "\nOpção Inválida!\n", colors.reset);
+
+                keyPress()
+                break;
+        }
+
 
     }
 }
+
+function keyPress(): void {
+    console.log(colors.reset, "");
+    console.log("\nPressione enter para continuar...");
+    readlinesync.prompt();
+}
+
+main();
